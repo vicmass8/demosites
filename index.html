@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>BBVA | Banca Remota</title><style>*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#072146;font:14px Arial,sans-serif}header{background:#072146;color:white;padding:20px 24px;display:flex;justify-content:space-between;align-items:center}header strong{font-size:24px}main{padding:18px;max-width:1400px;margin:auto}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}.card{background:white;border:1px solid #d5e1ec;border-radius:6px;padding:18px}h2{font-size:17px;color:#1464a5;margin:0 0 16px}h3{font-size:16px;margin:0 0 8px;color:#1464a5}p{line-height:1.5;margin:8px 0}small{color:#53677d}.tag{background:#e4f4ed;color:#08734f;padding:5px 9px;border-radius:4px;font-size:12px}.amount{background:#e1f2fc;padding:15px;margin:14px -18px;font-size:28px;font-weight:bold;color:#1464a5}.amount small{display:block;font-size:12px;font-weight:normal}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}.metrics b{display:block;font-size:17px;margin-top:4px}button{border:0;background:#1464a5;color:white;padding:11px 16px;border-radius:4px;cursor:pointer;font-weight:bold}button:hover{background:#072146}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:10px;border-bottom:1px solid #e3eaf1}th{color:#1464a5}section{margin-bottom:16px}.note{font-size:12px;color:#53677d}dialog{border:1px solid #d5e1ec;border-radius:8px;max-width:440px;width:90%;padding:24px;color:#072146}dialog::backdrop{background:#07214688}#status{padding:12px;background:#e4f4ed;color:#08734f;display:none}label{display:block;margin:12px 0}</style><header><strong>BBVA | Banca Remota</strong><span>Entorno de demostración</span></header><main><section class="grid"><article class="card"><h2>Datos personales</h2><h3 id="client-name">María Torres</h3><p id="client-dni">DNI: ****4582</p><p id="client-id">Código de cliente: 00125489</p><p id="client-segment">Segmento: Retail Alto</p><span class="tag">Identidad validada (simulada)</span><p class="note" id="ani-indicator"></p></article><article class="card"><h2>Contexto de atención · AVA</h2><p id="ctx-channel"><b>Canal:</b> Voz inbound</p><p id="ctx-reason"><b>Motivo:</b> Consulta de pago de tarjeta</p><p id="ctx-result"><b>Resultado:</b> Consulta resuelta</p><p id="ctx-interest"><b>Interés:</b> Efectivo Cuotas</p><p id="ctx-amount"><b>Monto requerido:</b> S/ 1,400</p></article></section><section class="card"><h2>Productos contratados</h2><table><thead><tr><th>Producto</th><th>Moneda</th><th>Estado</th></tr></thead><tbody id="products-body"><tr><td>Visa Signature</td><td>PEN</td><td>Activa</td></tr><tr><td>Cuenta Ganadora</td><td>PEN</td><td>Activa</td></tr><tr><td>Cuenta Independencia</td><td>USD</td><td>Activa</td></tr></tbody></table></section><h2>Ofertas comerciales disponibles</h2><section class="grid"><article class="card" id="offer-card-0"><h3 id="offer-title-0">Efectivo Cuotas</h3><small>Visa Signature</small><div class="amount" id="offer-amount-0">S/ 1,431.00<small>Monto disponible</small></div><div class="metrics"><div><small>Plazo</small><b>36 meses</b></div><div><small>Cuota mensual</small><b>S/ 51.95</b></div><div><small>TEA</small><b>11.49%</b></div><div><small>TCEA</small><b>15.90%</b></div></div><button onclick="document.getElementById('offer').showModal()">Gestionar oferta</button></article><article class="card" id="offer-card-1"><h3 id="offer-title-1">Préstamo personal</h3><small>Oferta referencial</small><div class="amount" id="offer-amount-1">S/ 15,000<small>Monto preevaluado simulado</small></div><p>Hasta 48 meses</p><p>Sujeto a evaluación y condiciones.</p></article><article class="card" id="offer-card-2"><h3 id="offer-title-2">Seguro de tarjetas</h3><small>Protección financiera</small><div class="amount" id="offer-amount-2">S/ 17.90<small>Prima mensual referencial</small></div><p>Protección de compras y operaciones no reconocidas, según condiciones.</p></article></section><p id="status" role="status"></p><p class="note">Datos ficticios y condiciones ilustrativas. No conectado a BBVA ni a Genesys. No realiza operaciones financieras.</p></main><dialog id="offer"><h2>Gestión comercial · Efectivo Cuotas</h2><p>Oferta simulada: S/ 1,431 a 36 meses.</p><label><input id="consent" type="checkbox"/> El cliente confirma su aceptación de las condiciones.</label><button disabled="" id="confirm">Registrar venta simulada</button> <button onclick="document.getElementById('offer').close()">Cancelar</button></dialog><script>const c=document.getElementById('consent'),b=document.getElementById('confirm');c.onchange=()=>b.disabled=!c.checked;b.onclick=()=>{document.getElementById('offer').close();const s=document.getElementById('status');s.textContent='Venta simulada registrada correctamente. Referencia DEMO-001. El gestor puede marcar el registro en el frontal.';s.style.display='block';c.checked=false;b.disabled=true};</script><style>button:disabled{opacity:.45;cursor:not-allowed}</style></html>
+<script>
+const clients = {
+  "51987654321": {
+    name:"Carlos Mendoza", dni:"****1234", id:"00110025", segment:"Preferente",
+    reason:"Consulta de préstamo personal", result:"Derivado a asesor", interest:"Préstamo personal", amount:"S/ 15,000",
+    products:[["Visa Platinum","PEN","Activa"],["Cuenta Sueldo","PEN","Activa"],["Cuenta de Ahorros","USD","Activa"]],
+    offers:[["Efectivo Cuotas","S/ 2,500.00"],["Préstamo personal","S/ 15,000"],["Seguro de tarjetas","S/ 17.90"]]
+  },
+  "51987654322": {
+    name:"María Torres", dni:"****4582", id:"00125489", segment:"Retail Alto",
+    reason:"Consulta de pago de tarjeta", result:"Consulta resuelta", interest:"Efectivo Cuotas", amount:"S/ 1,400",
+    products:[["Visa Signature","PEN","Activa"],["Cuenta Ganadora","PEN","Activa"],["Cuenta Independencia","USD","Activa"]],
+    offers:[["Efectivo Cuotas","S/ 1,431.00"],["Préstamo personal","S/ 15,000"],["Seguro de tarjetas","S/ 17.90"]]
+  },
+  "51987654323": {
+    name:"Roberto Díaz", dni:"****7631", id:"00138940", segment:"Retail",
+    reason:"Consulta de movimientos", result:"Consulta resuelta", interest:"Seguro de tarjetas", amount:"No aplica",
+    products:[["Visa Clásica","PEN","Activa"],["Cuenta de Ahorros","PEN","Activa"]],
+    offers:[["Efectivo Cuotas","S/ 800.00"],["Préstamo personal","S/ 5,000"],["Seguro de tarjetas","S/ 12.90"]]
+  }
+};
+const aniRaw = new URLSearchParams(window.location.search).get("ani") || "";
+const ani = aniRaw.replace(/\D/g,"");
+const customer = clients[ani];
+const setText=(id,value)=>document.getElementById(id).textContent=value;
+if (customer) {
+  setText("client-name",customer.name);
+  setText("client-dni","DNI: "+customer.dni);
+  setText("client-id","Código de cliente: "+customer.id);
+  setText("client-segment","Segmento: "+customer.segment);
+  setText("ctx-reason","Motivo: "+customer.reason);
+  setText("ctx-result","Resultado: "+customer.result);
+  setText("ctx-interest","Interés: "+customer.interest);
+  setText("ctx-amount","Monto requerido: "+customer.amount);
+  setText("ani-indicator","ANI de prueba: +"+ani);
+  const body=document.getElementById("products-body");
+  body.replaceChildren();
+  for (const product of customer.products) {
+    const tr=document.createElement("tr");
+    for (const value of product) {
+      const td=document.createElement("td");td.textContent=value;tr.appendChild(td);
+    }
+    body.appendChild(tr);
+  }
+  customer.offers.forEach(([name,amount],i)=>{
+    setText("offer-title-"+i,name);
+    const node=document.getElementById("offer-amount-"+i);
+    node.firstChild.textContent=amount;
+  });
+  document.querySelector("#offer p").textContent="Oferta simulada para "+customer.name+". Confirmar condiciones antes de registrar.";
+} else {
+  setText("client-name","Cliente no identificado");
+  setText("client-dni","DNI: —");
+  setText("client-id","Código de cliente: —");
+  setText("client-segment","Segmento: —");
+  setText("ctx-reason","Motivo: Pendiente de identificación");
+  setText("ctx-result","Resultado: —");
+  setText("ctx-interest","Interés: —");
+  setText("ctx-amount","Monto requerido: —");
+  setText("ani-indicator",aniRaw ? "ANI sin coincidencia: "+aniRaw : "No se recibió el parámetro ani.");
+  document.getElementById("products-body").replaceChildren();
+  document.querySelectorAll('[id^="offer-card-"]').forEach(e=>e.style.display="none");
+  document.querySelector(".tag").textContent="Identidad pendiente";
+}
+</script>
