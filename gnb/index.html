@@ -1,5 +1,42 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GNB | Escritorio de atención demo</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f3f6f4;color:#20332c;font:14px system-ui,Segoe UI,sans-serif}header{background:#07543c;color:white;padding:17px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px}header strong{font-size:25px;letter-spacing:-1px}header small{display:block;color:#cde5d9}.demo{font-size:11px;border:1px solid #9bc8b2;border-radius:5px;padding:6px 9px}main{max-width:1200px;margin:auto;padding:20px}.card{background:white;border:1px solid #dce6e0;border-radius:10px;padding:17px;margin-bottom:14px}h1{font-size:23px;margin:0 0 5px}h2{font-size:16px;margin:0 0 14px;color:#07543c}p{margin:6px 0 12px}.muted,small{color:#63756c}.profile{display:flex;align-items:center;gap:15px;flex-wrap:wrap}.avatar{width:52px;height:52px;background:#e0f0e7;color:#07543c;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:19px}.profile .details{flex:1;min-width:200px}.pill{background:#e5f4eb;color:#07543c;padding:5px 9px;border-radius:20px;font-size:12px;font-weight:600;display:inline-block}.facts,.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.facts{margin-top:16px;border-top:1px solid #e7ede9;padding-top:13px}.facts small{display:block;margin-bottom:4px}.tabs{display:flex;gap:8px;margin:12px 0 16px;border-bottom:1px solid #cddbd2}.tabs button{background:transparent;color:#52665b;border:0;border-bottom:3px solid transparent;border-radius:0;padding:12px 22px;font-size:15px}.tabs button[aria-selected=true]{color:#07543c;border-color:#0a7650;font-weight:700}.offer{border:1px solid #dce6e0;border-radius:8px;padding:13px}.offer strong{display:block;font-size:21px;color:#07543c;margin:8px 0}.offer p{font-size:13px;min-height:34px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{margin:10px 0}label{display:block;font-size:12px;font-weight:600;margin-bottom:5px}input,select,textarea{width:100%;padding:10px;border:1px solid #cbd8d0;border-radius:6px;background:white;font:inherit;color:inherit}textarea{resize:vertical;min-height:72px}button{border:0;border-radius:6px;padding:10px 14px;background:#08734d;color:white;font:600 13px system-ui;cursor:pointer}button:hover{filter:brightness(.93)}button.secondary{background:#e6f1eb;color:#07543c}.result{background:#edf6f0;border-radius:7px;padding:12px;margin:12px 0;color:#07543c}.result strong{font-size:22px}table{width:100%;border-collapse:collapse;text-align:left;font-size:13px}th,td{padding:10px 7px;border-bottom:1px solid #e7ede9}th{color:#63756c;font-size:12px}.scroll{overflow:auto}.status{min-height:20px;color:#07543c;font-weight:600;margin-top:9px}.inline{display:flex;gap:8px;align-items:end}.inline .field{flex:1}.history{font-size:13px}.history div{padding:10px 0;border-bottom:1px solid #e7ede9}.history small{display:block}.hidden,[hidden]{display:none!important}footer{font-size:11px;color:#63756c;text-align:center;padding:8px 0 20px}@media(max-width:680px){main{padding:12px}.cols,.grid{grid-template-columns:1fr}.facts{grid-template-columns:1fr 1fr}header{padding:13px}h1{font-size:20px}.offer p{min-height:0}}
+
+header {
+    background: #0078A5;
+    color: white;
+}
+
+header small {
+    color: #E5F2F8;
+}
+
+body {
+    background: #F4F7F9;
+}
+
+h2, .offer strong, .status {
+    color: #0078A5;
+}
+
+button {
+    background: #80B840;
+    color: white;
+}
+
+.tabs button[aria-selected=true] {
+    color: #0078A5;
+    border-color: #80B840;
+}
+
+.avatar, .pill, .result, button.secondary {
+    background: #EDF5E5;
+    color: #0078A5;
+}
+
+.card, .offer {
+    border-color: #DFE6EB;
+}
+
 </style></head><body><header><div><strong>GNB</strong><small>Escritorio de atención bancaria</small></div><span class="demo">DEMO · NO OFICIAL</span></header><main>
 <section class="card"><div class="profile"><div class="avatar" id="avatar">MV</div><div class="details"><small>Cliente identificado · Vista 360°</small><h1 id="name">Manuel Vizcarra</h1><span class="muted" id="segment">Banca personas · Cliente desde 2019</span></div><span class="pill">Cliente activo</span></div><div class="facts"><div><small>Documento demo</small><b id="doc">DNI •••• 4821</b></div><div><small>Teléfono / ANI demo</small><b id="phone">900 000 001</b></div><div><small>Correo demo</small><b id="email">manuel@example.com</b></div></div></section>
 <nav class="tabs" role="tablist" aria-label="Tipo de atención"><button id="tab-sale" role="tab" aria-controls="sale" aria-selected="true">Venta</button><button id="tab-post" role="tab" aria-controls="post" aria-selected="false">Postventa</button></nav>
